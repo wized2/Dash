@@ -48,8 +48,8 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Only handle GET requests for static assets (same origin)
-  if (request.method !== 'GET' || url.origin !== self.location.origin) {
+  // Only handle GET requests for static assets (same origin), never /Base64/mcp
+  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/Base64/mcp')) {
     event.respondWith(fetch(request));
     return;
   }
