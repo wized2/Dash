@@ -16,7 +16,7 @@
     <link rel="canonical" href="https://endroid.pages.dev/Maze">
 
     <!-- ===== PWA META TAGS ===== -->
-    <link rel="manifest" href="https://endroid.pages.dev/Maze/manifest.json">
+    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#03dac6">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -25,11 +25,11 @@
     <meta name="application-name" content="Endroid Maze">
 
     <!-- ===== PWA ICONS ===== -->
-    <link rel="icon" href="https://endroid.pages.dev/Maze/favicon.svg" sizes="48x48" type="image/svg+xml">
-    <link rel="icon" href="https://endroid.pages.dev/Maze/icons/icon-192x192.png" type="image/png" sizes="192x192">
-    <link rel="icon" href="https://endroid.pages.dev/Maze/icons/icon-512x512.png" type="image/png" sizes="512x512">
-    <link rel="apple-touch-icon" href="https://endroid.pages.dev/Maze/icons/icon-180x180.png">
-    <link rel="apple-touch-icon" href="https://endroid.pages.dev/Maze/favicon.svg" sizes="any">
+    <link rel="icon" href="./favicon.svg" sizes="48x48" type="image/svg+xml">
+    <link rel="icon" href="./icons/icon-192x192.png" type="image/png" sizes="192x192">
+    <link rel="icon" href="./icons/icon-512x512.png" type="image/png" sizes="512x512">
+    <link rel="apple-touch-icon" href="./icons/icon-180x180.png">
+    <link rel="apple-touch-icon" href="./favicon.svg" sizes="any">
 
     <!-- ===== OPEN GRAPH (Facebook, LinkedIn, etc.) ===== -->
     <meta property="og:title" content="Endroid Maze – Neon Maze Game">
@@ -105,25 +105,14 @@
             overflow: hidden;
         }
         body {
-            display: flex;
-            flex-direction: column;
+            height: 100%;
             min-height: 100dvh;
             height: 100dvh;
+            overflow: hidden;
         }
-        body > .e-topbar {
-            flex: 0 0 auto;
-            position: relative;
-            background: rgba(0, 0, 34, 0.92);
-            border-bottom: 1px solid rgba(3, 218, 198, 0.25);
-        }
-        body > .e-topbar .e-brand { color: #e6e0e9; }
-        body > .e-topbar .e-brand span { color: #03dac6; }
-        body > .e-topbar .e-icon-btn { color: #cac4d0; }
         .wrap {
-            flex: 1 1 auto;
             width: 100%;
-            min-height: 0;
-            height: auto;
+            height: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -194,22 +183,8 @@
             display: block;
         }
     </style>
-
-
-<link rel="stylesheet" href="/shared/endroid.css" />
-<script src="/shared/endroid.js" defer></script>
-<script src="https://unpkg.com/lucide@0.469.0" defer></script>
-
 </head>
 <body>
-
-<header class="e-topbar" role="navigation" aria-label="Endroid">
-  <a class="e-brand" href="/"><i data-lucide="hexagon"></i> Endroid <span>Dash</span></a>
-  <div class="e-actions">
-    <button type="button" class="e-icon-btn" aria-label="Toggle theme" onclick="endroidToggleTheme()"><i data-lucide="moon" data-theme-icon></i></button>
-    <a class="e-icon-btn" href="/" aria-label="Home"><i data-lucide="home"></i></a>
-  </div>
-</header>
 
     <div class="wrap" id="wrap">
         <canvas id="c"></canvas>
@@ -795,7 +770,7 @@
                     if (trail.length > maxTrailLength) trail.shift();
                 }
 
-                if (consumptionProgress >= 1) {
+                if (consumptionProgress >= 1 && !showWin) {
                     showWin = true;
                     winScreen.classList.add('show');
 
@@ -806,6 +781,7 @@
                     winScreen.style.color = palette.ball;
 
                     setTimeout(() => {
+                        if (!showWin) return;
                         winScreen.classList.remove('show');
                         showWin = false;
                         isConsuming = false;
@@ -837,8 +813,8 @@
         // ---- Joystick pointer events ----
         function getPointerPos(e) {
             const rect = wrap.getBoundingClientRect();
-            const clientX = e.clientX || e.pageX;
-            const clientY = e.clientY || e.pageY;
+            const clientX = e.clientX ?? e.pageX;
+            const clientY = e.clientY ?? e.pageY;
             return {
                 x: clientX - rect.left,
                 y: clientY - rect.top
@@ -930,7 +906,7 @@
         // ---- Service Worker ----
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('https://endroid.pages.dev/Maze/service-worker.js')
+                navigator.serviceWorker.register('./service-worker.js')
                     .then(registration => {
                         console.log('ServiceWorker registration successful with scope: ', registration.scope);
                     })
@@ -940,8 +916,6 @@
             });
         }
     </script>
-
-<script>document.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
 
 </body>
 </html>

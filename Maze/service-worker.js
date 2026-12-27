@@ -1,19 +1,16 @@
 // service-worker.js
-const CACHE_VERSION = 'v1.0.0';
+const CACHE_VERSION = 'v1.0.1';
 const CACHE_NAME = `endroid-maze-${CACHE_VERSION}`;
 
 // Assets to cache on install – add every static file your app uses.
 const STATIC_ASSETS = [
-  '/Maze/',              // main HTML page (the index)
-  '/Maze/index.html',    // explicit if needed
-  '/favicon.svg',
-  '/icons/icon-192x192.png',
-  '/icons/icon-512x512.png',
-  '/icons/icon-180x180.png',
-  '/manifest.json',
-  // If you use any external fonts, add them here, e.g.:
-  // 'https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap',
-  // 'https://fonts.gstatic.com/s/roboto/...'
+  '/Maze/',
+  '/Maze/index.html',
+  '/Maze/favicon.svg',
+  '/Maze/icons/icon-192x192.png',
+  '/Maze/icons/icon-512x512.png',
+  '/Maze/icons/icon-180x180.png',
+  '/Maze/manifest.json',
 ];
 
 // Install event – cache all static assets
