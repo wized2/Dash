@@ -8,9 +8,8 @@
   <title>Endroid – Digital Craftsmanship</title>
 
   <!-- Favicon -->
-  <link rel="icon" href="./favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-180x180.png" />
   <link rel="manifest" href="./manifest.json" />
 
   <style>
@@ -813,9 +812,6 @@
     .service-icon .lucide { width: 32px; height: 32px; }
     .project-item .icon .lucide { width: 28px; height: 28px; }
     .contact-item .icon.lucide { width: 22px; height: 22px; }
-    .material-symbols-rounded {
-      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
 
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: var(--md-surface-container); }
@@ -834,9 +830,7 @@
     }
   </style>
 
-<meta name="author" content="Mudasir Wazir" />
-  <meta name="creator" content="Project Endroid" />
-
+  <meta name="author" content="Mudasir Wazir" />
 </head>
 <body>
 
@@ -900,7 +894,7 @@
   <header>
     <div class="nav">
       <a href="#" class="logo">
-        <img src="https://endroid.pages.dev/We/favicon.svg" alt="Endroid" />
+        <img src="./favicon.svg" alt="Endroid" />
         Endroid
       </a>
       <ul class="nav-links" id="navLinks">
@@ -1110,7 +1104,7 @@
   <!-- ===== FOOTER ===== -->
   <footer>
     <div class="container">
-      <p>© 2026 Endroid · Built with ❤️ in Pakistan · <a href="https://github.com/Wized2/Endroid" target="_blank">GitHub</a></p>
+      <p>© 2026 Endroid · Built with ❤️ in Pakistan · <a href="https://github.com/wized2/Dash" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </footer>
 
@@ -1359,10 +1353,10 @@
           }
 
           const phoneNumber = '923073477752';
-          const text = `Name: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+          const text = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nMessage: ${message}`);
           const url = `https://wa.me/${phoneNumber}?text=${text}`;
 
-          window.open(url, '_blank');
+          window.open(url, '_blank', 'noopener,noreferrer');
         });
       }
 

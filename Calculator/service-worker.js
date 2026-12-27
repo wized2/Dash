@@ -1,14 +1,11 @@
-const CACHE_NAME = "endroid-calculator-v2.1";
-const BASE_URL = "https://endroid.pages.dev/Calculator/";
+const CACHE_NAME = "endroid-calculator-v2.2";
+const BASE_URL = "/Calculator/";
 
 const urlsToCache = [
   BASE_URL,
   BASE_URL + "index.html",
   BASE_URL + "manifest.json",
-  BASE_URL + "icon.svg",
-  // Google Fonts (external)
-  "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-25..200&display=swap",
-  "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
+  BASE_URL + "icon.svg"
 ];
 
 // Install event
@@ -29,7 +26,7 @@ self.addEventListener("install", (event) => {
 
 // Helper: check if request belongs to our app
 function isOurAppRequest(url) {
-  return url.href.startsWith(BASE_URL);
+  return url.origin === self.location.origin && url.pathname.startsWith(BASE_URL);
 }
 
 // Fetch event

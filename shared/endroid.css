@@ -71,8 +71,20 @@ body.e-shell {
 a { color: var(--md-sys-color-primary); }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0,0,0,0); border: 0;
+  overflow: hidden; clip: rect(0,0,0,0); clip-path: inset(50%);
+  white-space: nowrap; border: 0;
 }
+:is(.e-icon-btn, .e-btn, .e-card, .e-nav a, .e-drawer-panel a):focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+.e-icon-svg {
+  width: 20px; height: 20px; flex-shrink: 0;
+  stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; fill: none;
+}
+html[data-theme="dark"] [data-icon-moon] { display: none; }
+html:not([data-theme="dark"]) [data-icon-sun] { display: none; }
 
 .e-topbar {
   position: sticky; top: 0; z-index: 100;
@@ -88,7 +100,6 @@ a { color: var(--md-sys-color-primary); }
   font-weight: 650; font-size: 1rem; letter-spacing: -.02em;
   color: var(--md-sys-color-on-surface); text-decoration: none;
 }
-.e-brand svg, .e-brand i { width: 20px; height: 20px; color: var(--md-sys-color-primary); }
 .e-brand img { width: 22px; height: 22px; border-radius: 50%; display: block; flex-shrink: 0; }
 .e-brand span { color: var(--md-sys-color-primary); font-weight: 600; }
 .e-nav { display: flex; gap: 1.15rem; }
@@ -208,7 +219,7 @@ html[data-theme="dark"] .e-card { background: var(--md-sys-color-surface-contain
 
 .e-footer {
   border-top: 1px solid var(--md-sys-color-outline-variant);
-  padding: 1.35rem max(1rem, env(safe-area-inset-left));
+  padding: 1.35rem max(1rem, env(safe-area-inset-right)) max(1.35rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   text-align: center;
   color: var(--md-sys-color-on-surface-variant);
   font-size: .88rem;
@@ -218,5 +229,6 @@ html[data-theme="dark"] .e-card { background: var(--md-sys-color-surface-contain
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   .e-card:hover, .e-btn:hover { transform: none; }
 }

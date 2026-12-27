@@ -2,15 +2,15 @@
   "name": "Endroid Calculator",
   "short_name": "Calculator",
   "description": "Beautiful Material You 3 calculator with custom green theme. Offline-first PWA.",
-  "start_url": "https://endroid.pages.dev/Calculator/",
-  "scope": "https://endroid.pages.dev/Calculator/",
+  "start_url": "/Calculator/",
+  "scope": "/Calculator/",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#80B17B",
   "background_color": "#F3FCEC",
   "icons": [
     {
-      "src": "https://endroid.pages.dev/Calculator/icon.png",
+      "src": "./icon.png",
       "sizes": "any",
       "type": "image/png",
       "purpose": "any maskable"

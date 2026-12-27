@@ -2,15 +2,16 @@
   "name": "Endroid Search",
   "short_name": "Search",
   "description": "Fast, private, beautiful search – powered by Google.",
-  "start_url": "/Search/",
+  "start_url": "/Search/app.html",
+  "scope": "/Search/",
   "display": "standalone",
-  "background_color": "#121212",
+  "background_color": "#141413",
   "theme_color": "#03dac6",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "512x512",
+      "src": "./icon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }

@@ -8,7 +8,7 @@ const STATIC_FILES = [
   '/Base64/index.html',
   '/Base64/manifest.json',
   '/Base64/favicon.svg',
-  '/Base64/favicon.ico',
+  '/Base64/icons/icon-180x180.png',
   '/Base64/icons/icon-192x192.png',
   '/Base64/icons/icon-384x384.png',
   '/Base64/icons/icon-512x512.png',

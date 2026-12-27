@@ -1,15 +1,12 @@
 // Endroid Clock Service Worker
-const CACHE_NAME = "endroid-clock-v1";
-const BASE_URL = "https://endroid.pages.dev/Clock/"; // adjust if your clock is elsewhere
+const CACHE_NAME = "endroid-clock-v2";
+const BASE_URL = "/Clock/";
 
 const urlsToCache = [
   BASE_URL,
   BASE_URL + "index.html",
   BASE_URL + "manifest.json",
-  BASE_URL + "icon.svg",
-  // Google Fonts (Material Symbols Rounded & Inter)
-  "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0,200&display=block",
-  "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+  BASE_URL + "icon.svg"
 ];
 
 // Install event – cache all essential files
@@ -30,7 +27,7 @@ self.addEventListener("install", (event) => {
 
 // Helper: check if request belongs to our clock app
 function isClockRequest(url) {
-  return url.href.startsWith(BASE_URL);
+  return url.origin === self.location.origin && url.pathname.startsWith(BASE_URL);
 }
 
 // Fetch event – network first for app files (with cache fallback), stale‑while‑revalidate for external fonts

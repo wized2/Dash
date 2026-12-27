@@ -1,5 +1,5 @@
 // service-worker.js
-const CACHE_VERSION = 'v1.0.1';
+const CACHE_VERSION = 'v1.0.2';
 const CACHE_NAME = `endroid-maze-${CACHE_VERSION}`;
 
 // Assets to cache on install – add every static file your app uses.
@@ -48,8 +48,7 @@ self.addEventListener('fetch', event => {
   // Skip cross-origin requests (e.g., analytics) unless they are fonts we explicitly cache.
   // For fonts, we allow cross-origin.
   const url = new URL(request.url);
-  if (url.origin !== location.origin && !request.url.includes('fonts.googleapis.com') && !request.url.includes('fonts.gstatic.com')) {
-    // For non-origin assets not in our allowed list, just fetch normally.
+  if (url.origin !== location.origin) {
     event.respondWith(fetch(request));
     return;
   }
@@ -65,11 +64,12 @@ self.addEventListener('fetch', event => {
         }
         // Not in cache – fetch from network and cache for next time.
         return fetch(request).then(networkResponse => {
-          // Cache the fetched response (clone it because it's a stream)
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, responseClone);
-          });
+          if (networkResponse && networkResponse.ok) {
+            const responseClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then(cache => {
+              cache.put(request, responseClone);
+            });
+          }
           return networkResponse;
         }).catch(() => {
           // Offline fallback: could return a custom offline page
