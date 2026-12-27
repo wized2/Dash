@@ -242,10 +242,10 @@
     }
     .e-card:hover .go .e-icon-svg { transform: translateX(3px); }
 
-    /* Games 2-column spotlight */
+    /* Games grid */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.15rem;
     }
     .game-card {
@@ -613,6 +613,16 @@
             <h3>Ludo Royale</h3>
             <p>Classic board race with local multiplayer, smart AI opponents, sound effects, and install support.</p>
             <span class="go">Play Ludo <svg class="e-icon-svg" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="e-card game-card" href="https://endroid-craft.vercel.app/" rel="noopener">
+            <div class="e-card-top">
+              <div class="e-card-icon"><svg class="e-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
+              <span class="e-card-badge">3D · PWA</span>
+            </div>
+            <h3>Endroid Craft</h3>
+            <p>Voxel survival &amp; creative sandbox with villages, farming, mobs, crafting, and AI Lab.</p>
+            <span class="go">Play Craft <svg class="e-icon-svg" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
           </a>
         </div>
       </div>
