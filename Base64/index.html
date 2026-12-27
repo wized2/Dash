@@ -2,95 +2,70 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
-    
-    <!-- Primary Meta Tags (SEO) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
     <title>Endroid Base64 | Text + Media Toolkit</title>
-    <meta name="title" content="Endroid Base64 | Secure Local Encoding & Media Converter">
     <meta name="description" content="100% local Base64 encoder/decoder + Image/Media converter. No data leaves your browser. Privacy-first, works offline.">
     <meta name="keywords" content="base64, encoder, decoder, local, secure, privacy, endroid, image, media, convert, offline, pwa">
     <meta name="author" content="Endroid Tools">
     <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
-    <meta name="revisit-after" content="7 days">
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://endroid.pages.dev">
-    
-    <!-- Open Graph / Facebook -->
+    <link rel="canonical" href="https://endroid.pages.dev/Base64/">
+
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://endroid.pages.dev">
+    <meta property="og:url" content="https://endroid.pages.dev/Base64/">
     <meta property="og:title" content="Endroid Base64 | Secure Local Encoding">
     <meta property="og:description" content="100% local Base64 & media conversion. No data leaves your browser.">
     <meta property="og:image" content="https://endroid.pages.dev/Base64/favicon.svg">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
     <meta property="og:site_name" content="Endroid Tools">
-    <meta property="og:locale" content="en_US">
-    
-    <!-- Twitter Card -->
+
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://endroid.pages.dev">
     <meta name="twitter:title" content="Endroid Base64 | Secure Local Encoding">
     <meta name="twitter:description" content="100% local Base64 encoder/decoder + media tools.">
     <meta name="twitter:image" content="https://endroid.pages.dev/Base64/favicon.svg">
-    <meta name="twitter:site" content="@endroid">
-    <meta name="twitter:creator" content="@endroid">
-    
-    <!-- Additional SEO / Social -->
+
     <meta name="application-name" content="Endroid Base64">
     <meta name="apple-mobile-web-app-title" content="Endroid Base64">
-    <meta name="msapplication-TileColor" content="#6750A4">
     <meta name="theme-color" content="#6750A4" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1E1A2F" media="(prefers-color-scheme: dark)">
-    
-    <!-- PWA & Icons (updated) -->
-    <link rel="icon" href="https://endroid.pages.dev/Base64/favicon.svg" sizes="48x48">
-    <link rel="icon" href="https://endroid.pages.dev/Base64/icons/icon-192x192.png" type="image/png" sizes="192x192">
-    <link rel="icon" href="https://endroid.pages.dev/Base64/icons/icon-512x512.png" type="image/png" sizes="512x512">
-    <link rel="apple-touch-icon" href="https://endroid.pages.dev/Base64/icons/icon-180x180.png">
-    <link rel="manifest" href="https://endroid.pages.dev/Base64/manifest.json">
+    <meta name="theme-color" content="#1C1B1F" media="(prefers-color-scheme: dark)">
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="./icons/icon-192x192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="./icons/icon-180x180.png">
+    <link rel="manifest" href="./manifest.json">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    
-    <!-- Fallback favicon (SVG) - replaces icon.svg -->
-    <link rel="icon" type="image/svg+xml" href="https://endroid.pages.dev/Base64favicon.svg">
-    
-    <!-- Material You 3 Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Google+Sans+Flex:wdth,wght@75,400;100,500;125,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
-    
+
     <style>
-        * {
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Material You 3 Dynamic Color Tokens (light / dark) */
         :root {
             --sys-primary: #6750A4;
             --sys-on-primary: #FFFFFF;
             --sys-primary-container: #EADDFF;
-            --sys-secondary: #625B71;
+            --sys-on-primary-container: #21005D;
             --sys-surface: #FEF7FF;
             --sys-surface-container-low: #F7F2FA;
             --sys-surface-container: #F3EDF7;
-            --sys-surface-container-high: #ECE6F0;
             --sys-surface-container-highest: #E6E0E9;
             --sys-on-surface: #1C1B1F;
             --sys-on-surface-variant: #49454F;
             --sys-outline: #79747E;
             --sys-outline-variant: #CAC4D0;
             --sys-error: #BA1A1A;
+            --sys-on-error: #FFFFFF;
             --sys-inverse-surface: #313033;
             --sys-inverse-on-surface: #F4EFF4;
-            
-            --md-elevation-1: 0 1px 2px 0 rgba(0,0,0,0.05), 0 1px 3px 1px rgba(0,0,0,0.05);
-            --md-elevation-2: 0 1px 2px 0 rgba(0,0,0,0.08), 0 2px 6px 2px rgba(0,0,0,0.05);
+
+            --md-elevation-1: 0 1px 3px rgba(0,0,0,0.08);
+            --md-elevation-2: 0 2px 8px rgba(0,0,0,0.14);
             --shape-corner-extra-large: 28px;
             --shape-corner-large: 16px;
+            --shape-corner-medium: 12px;
             --shape-corner-full: 9999px;
         }
 
@@ -99,17 +74,17 @@
                 --sys-primary: #D0BCFF;
                 --sys-on-primary: #381E72;
                 --sys-primary-container: #4A378B;
-                --sys-secondary: #CCC2DC;
+                --sys-on-primary-container: #EADDFF;
                 --sys-surface: #1C1B1F;
                 --sys-surface-container-low: #1C1B1F;
                 --sys-surface-container: #211F26;
-                --sys-surface-container-high: #2B2930;
                 --sys-surface-container-highest: #36343B;
                 --sys-on-surface: #E6E1E5;
                 --sys-on-surface-variant: #CAC4D0;
                 --sys-outline: #938F99;
                 --sys-outline-variant: #49454F;
                 --sys-error: #F2B8B5;
+                --sys-on-error: #601410;
                 --sys-inverse-surface: #E6E1E5;
                 --sys-inverse-on-surface: #1C1B1F;
             }
@@ -118,29 +93,44 @@
         body {
             background: var(--sys-surface);
             color: var(--sys-on-surface);
-            font-family: 'Inter', system-ui, 'Google Sans Flex', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
             min-height: 100vh;
+            min-height: 100dvh;
             letter-spacing: -0.01em;
         }
+
+        .lucide {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .lucide-lg { width: 42px; height: 42px; stroke-width: 1.75; }
+        .lucide-sm { width: 16px; height: 16px; }
 
         .app-root {
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            min-height: 100dvh;
         }
 
-        /* M3 Tab Bar */
         .m3-tab-bar {
             display: flex;
-            background: var(--sys-surface-container);
-            padding: 8px 12px 0 12px;
+            padding: 8px 12px;
             gap: 8px;
             border-bottom: 1px solid var(--sys-outline-variant);
             position: sticky;
             top: 0;
             z-index: 10;
-            backdrop-filter: blur(20px);
-            background: color-mix(in srgb, var(--sys-surface-container) 85%, transparent);
+            background: color-mix(in srgb, var(--sys-surface-container) 92%, transparent);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
         .m3-tab {
@@ -148,139 +138,123 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 12px 16px;
+            gap: 8px;
+            padding: 11px 16px;
             border: none;
             background: transparent;
-            font-family: 'Google Sans Flex', 'Inter', sans-serif;
+            font: inherit;
             font-size: 0.95rem;
             font-weight: 500;
             color: var(--sys-on-surface-variant);
             border-radius: var(--shape-corner-full);
-            transition: all 180ms cubic-bezier(0.2, 0, 0, 1);
+            transition: background-color 150ms ease, color 150ms ease;
             cursor: pointer;
         }
-        
-        .m3-tab .material-symbols-outlined {
-            font-size: 22px;
-            font-variation-settings: 'FILL' 0, 'wght' 400;
-        }
-        
+
         .m3-tab.active {
-            color: var(--sys-primary);
+            color: var(--sys-on-primary-container);
             background: var(--sys-primary-container);
-        }
-        
-        .m3-tab.active .material-symbols-outlined {
-            font-variation-settings: 'FILL' 1, 'wght' 500;
+            font-weight: 600;
         }
 
         .tab-content {
             flex: 1;
             padding: 20px;
-            max-width: 1280px;
+            max-width: 1080px;
             margin: 0 auto;
             width: 100%;
         }
-        
-        .tab-pane {
-            display: none;
-            animation: fadeSlide 0.25s ease;
-        }
-        
-        .tab-pane.active-pane {
-            display: block;
-        }
-        
-        @keyframes fadeSlide {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+
+        .tab-pane { display: none; }
+        .tab-pane.active-pane { display: block; }
 
         .m3-card {
             background: var(--sys-surface-container-low);
+            border: 1px solid var(--sys-outline-variant);
             border-radius: var(--shape-corner-extra-large);
             padding: 24px;
             box-shadow: var(--md-elevation-1);
         }
-        
-        .input-group {
-            margin-bottom: 24px;
-        }
-        
+
+        .input-group { margin-bottom: 20px; }
+
         .input-label {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-weight: 500;
-            font-size: 0.85rem;
+            font-weight: 600;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.05em;
             color: var(--sys-primary);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
-        
-        .m3-textarea, .m3-input {
+
+        .m3-textarea {
             width: 100%;
             background: var(--sys-surface-container-highest);
             border: 1px solid var(--sys-outline-variant);
             border-radius: var(--shape-corner-large);
-            padding: 16px;
-            font-family: 'Inter', monospace;
+            padding: 14px 16px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             font-size: 0.9rem;
             color: var(--sys-on-surface);
             resize: vertical;
         }
-        
-        .m3-textarea:focus, .m3-input:focus {
+
+        .m3-textarea:focus {
             outline: none;
             border-color: var(--sys-primary);
             box-shadow: 0 0 0 3px color-mix(in srgb, var(--sys-primary) 20%, transparent);
         }
-        
+
         .button-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
-            margin: 24px 0 16px;
+            gap: 10px;
+            margin: 16px 0 20px;
         }
-        
+
+        .action-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
         .m3-button {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 12px 24px;
+            gap: 8px;
+            padding: 11px 20px;
             border-radius: var(--shape-corner-full);
             font-weight: 600;
             font-family: inherit;
             font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.2s;
             border: none;
             background: var(--sys-surface-container-highest);
             color: var(--sys-on-surface);
+            transition: transform 100ms ease, opacity 150ms ease;
         }
-        
+
+        .m3-button:active { transform: scale(0.96); }
+        .m3-button:disabled { opacity: 0.45; cursor: not-allowed; }
+
         .m3-button.primary {
             background: var(--sys-primary);
             color: var(--sys-on-primary);
-            box-shadow: var(--md-elevation-1);
         }
-        
-        .m3-button.primary:active {
-            transform: scale(0.96);
-        }
-        
+
         .m3-button.secondary {
             border: 1px solid var(--sys-outline);
             background: transparent;
         }
-        
-        /* Circular icon button */
+
         .circle-btn {
             width: 42px;
             height: 42px;
-            padding: 0;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
@@ -289,340 +263,357 @@
             color: var(--sys-on-surface);
             border: none;
             cursor: pointer;
-            transition: 0.2s;
+            transition: transform 100ms ease;
         }
-        .circle-btn:active {
-            transform: scale(0.92);
-            background: var(--sys-surface-container);
-        }
-        
+        .circle-btn:active { transform: scale(0.92); }
+
         .dropzone {
             border: 2px dashed var(--sys-outline);
             border-radius: var(--shape-corner-extra-large);
-            padding: 32px 20px;
+            padding: 28px 18px;
             text-align: center;
-            background: var(--sys-surface-container-low);
-            transition: all 0.2s;
+            background: var(--sys-surface-container);
+            color: var(--sys-on-surface-variant);
+            transition: border-color 150ms ease, background-color 150ms ease;
             cursor: pointer;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
-        
+
         .dropzone.drag-over {
             border-color: var(--sys-primary);
             background: var(--sys-primary-container);
+            color: var(--sys-on-primary-container);
         }
-        
+
         .preview-area {
-            margin: 20px 0;
+            margin: 16px 0;
             background: var(--sys-surface-container);
             border-radius: var(--shape-corner-large);
             padding: 16px;
             text-align: center;
         }
-        
+
         .media-preview {
             max-width: 100%;
-            max-height: 260px;
+            max-height: 240px;
             border-radius: var(--shape-corner-medium);
             object-fit: contain;
         }
-        
+
         .footer-info {
-            margin-top: 32px;
-            padding: 20px;
+            margin-top: auto;
+            padding: 18px 16px;
             text-align: center;
-            font-size: 0.75rem;
+            font-size: 0.78rem;
             color: var(--sys-outline);
             border-top: 1px solid var(--sys-outline-variant);
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 24px;
+            gap: 20px;
         }
-        
-        /* Cool chip notification (rounded pill, solid) */
+        .footer-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         .chip-notification {
             position: fixed;
-            bottom: 28px;
+            bottom: 24px;
             left: 50%;
-            transform: translateX(-50%) translateY(100px);
+            transform: translateX(-50%) translateY(80px);
             background: var(--sys-inverse-surface);
             color: var(--sys-inverse-on-surface);
-            padding: 8px 20px;
-            border-radius: 40px;
+            padding: 9px 18px;
+            border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 500;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             z-index: 1000;
             box-shadow: var(--md-elevation-2);
-            transition: transform 0.2s ease;
+            transition: transform 180ms ease;
             pointer-events: none;
-            backdrop-filter: blur(8px);
             white-space: nowrap;
         }
-        
-        .chip-notification.show {
-            transform: translateX(-50%) translateY(0);
-        }
-        
+
+        .chip-notification.show { transform: translateX(-50%) translateY(0); }
+
         @media (max-width: 600px) {
-            .tab-content { padding: 16px; }
-            .m3-card { padding: 18px; }
+            .tab-content { padding: 14px; }
+            .m3-card { padding: 18px; border-radius: 22px; }
             .button-row { flex-direction: column; }
             .m3-button { justify-content: center; }
-            .chip-notification { font-size: 0.75rem; padding: 6px 16px; white-space: nowrap; }
         }
     </style>
-
-
 </head>
 <body>
 
 <div class="app-root">
-    <div class="m3-tab-bar">
-        <button class="m3-tab active" data-tab="text-tab">
-            <span class="material-symbols-outlined">code_blocks</span>
+    <nav class="m3-tab-bar" aria-label="Base64 modes">
+        <button type="button" class="m3-tab active" data-tab="text-tab">
+            <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
             <span>Text Base64</span>
         </button>
-        <button class="m3-tab" data-tab="media-tab">
-            <span class="material-symbols-outlined">image</span>
-            <span>Image & Media</span>
+        <button type="button" class="m3-tab" data-tab="media-tab">
+            <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>Image &amp; Media</span>
         </button>
-    </div>
+    </nav>
 
-    <!-- Text Tab -->
-    <div id="text-tab" class="tab-pane active-pane tab-content">
+    <main id="text-tab" class="tab-pane active-pane tab-content">
         <div class="m3-card">
             <div class="input-group">
-                <div class="input-label">
-                    <span class="material-symbols-outlined">edit_note</span>
-                    <span>Input</span>
-                </div>
+                <label class="input-label" for="textInput">Input</label>
                 <textarea id="textInput" class="m3-textarea" rows="5" placeholder="Enter text to encode or Base64 to decode..."></textarea>
             </div>
-            
+
             <div class="button-row">
-                <button id="encodeTextBtn" class="m3-button primary"><span class="material-symbols-outlined">lock</span> Encode</button>
-                <button id="decodeTextBtn" class="m3-button secondary"><span class="material-symbols-outlined">lock_open</span> Decode</button>
-                <button id="swapTextBtn" class="m3-button"><span class="material-symbols-outlined">swap_horiz</span> Swap</button>
+                <button type="button" id="encodeTextBtn" class="m3-button primary">
+                    <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Encode</span>
+                </button>
+                <button type="button" id="decodeTextBtn" class="m3-button secondary">
+                    <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                    <span>Decode</span>
+                </button>
+                <button type="button" id="swapTextBtn" class="m3-button">
+                    <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+                    <span>Swap</span>
+                </button>
             </div>
-            
-            <div class="input-group">
-                <div class="input-label">
-                    <span class="material-symbols-outlined">output</span>
-                    <span>Result</span>
-                </div>
+
+            <div class="input-group" style="margin-bottom:0">
+                <label class="input-label" for="textOutput">Result</label>
                 <textarea id="textOutput" class="m3-textarea" rows="5" readonly placeholder="Converted output appears here..."></textarea>
-                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px;">
-                    <button id="copyTextOutputBtn" class="m3-button"><span class="material-symbols-outlined">content_copy</span> Copy</button>
-                    <button id="downloadTextOutputBtn" class="circle-btn" title="Save Base64 as .txt file"><span class="material-symbols-outlined">download</span></button>
+                <div class="action-row">
+                    <button type="button" id="copyTextOutputBtn" class="m3-button">
+                        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span>Copy</span>
+                    </button>
+                    <button type="button" id="downloadTextOutputBtn" class="circle-btn" title="Save Base64 as .txt file" aria-label="Download Base64 text">
+                        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </button>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- Media Tab -->
-    <div id="media-tab" class="tab-pane tab-content">
+    <section id="media-tab" class="tab-pane tab-content" aria-label="Media Base64 converter">
         <div class="m3-card">
-            <div class="input-label">
-                <span class="material-symbols-outlined">upload_file</span>
-                <span>Encode Media → Base64</span>
-            </div>
+            <div class="input-label">Encode Media &rarr; Base64</div>
             <div id="dropzone" class="dropzone">
-                <span class="material-symbols-outlined" style="font-size: 48px;">cloud_upload</span>
-                <p style="margin-top: 8px;">Drag & drop or click to select image, video, or audio</p>
-                <input type="file" id="fileInput" accept="image/*,video/*,audio/*" style="display: none;">
-                <button id="selectFileBtn" class="m3-button secondary" style="margin-top: 16px;">Browse Files</button>
+                <svg class="lucide lucide-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+                <p style="margin-top:8px">Drag &amp; drop or tap to select image, video, or audio</p>
+                <input type="file" id="fileInput" accept="image/*,video/*,audio/*" hidden>
+                <button type="button" id="selectFileBtn" class="m3-button secondary" style="margin-top:14px">Browse Files</button>
             </div>
-            
-            <div id="mediaPreviewContainer" class="preview-area" style="display: none;">
+
+            <div id="mediaPreviewContainer" class="preview-area" style="display:none">
                 <div class="input-label">Preview</div>
                 <div id="dynamicPreview"></div>
-                <div id="fileMeta" style="font-size: 0.8rem; margin-top: 8px;"></div>
+                <div id="fileMeta" style="font-size:0.8rem;margin-top:8px;color:var(--sys-on-surface-variant)"></div>
             </div>
-            
+
             <div class="input-group">
-                <div class="input-label">
-                    <span class="material-symbols-outlined">data_object</span>
-                    <span>Base64 Output</span>
-                </div>
+                <label class="input-label" for="mediaBase64Output">Base64 Output</label>
                 <textarea id="mediaBase64Output" class="m3-textarea" rows="4" readonly placeholder="Encoded Base64 will appear here..."></textarea>
-                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px;">
-                    <button id="copyMediaBase64Btn" class="m3-button"><span class="material-symbols-outlined">content_copy</span> Copy</button>
-                    <button id="downloadMediaBase64Btn" class="circle-btn" title="Save Base64 as .txt file"><span class="material-symbols-outlined">download</span></button>
+                <div class="action-row">
+                    <button type="button" id="copyMediaBase64Btn" class="m3-button">
+                        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span>Copy</span>
+                    </button>
+                    <button type="button" id="downloadMediaBase64Btn" class="circle-btn" title="Save Base64 as .txt file" aria-label="Download Base64 text">
+                        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </button>
                 </div>
             </div>
-            
-            <div class="input-label" style="margin-top: 28px;">
-                <span class="material-symbols-outlined">transform</span>
-                <span>Decode Base64 → Media</span>
-            </div>
-            <div class="input-group">
+
+            <div class="input-group" style="margin-bottom:0;margin-top:24px">
+                <label class="input-label" for="decodeMediaBase64Input">Decode Base64 &rarr; Media</label>
                 <textarea id="decodeMediaBase64Input" class="m3-textarea" rows="3" placeholder="Paste Base64 string (data:image/png;base64,... or raw base64)"></textarea>
-                <div class="button-row" style="margin-top: 12px;">
-                    <button id="decodeMediaBtn" class="m3-button primary"><span class="material-symbols-outlined">preview</span> Decode & Preview</button>
-                    <button id="downloadDecodedMediaBtn" class="m3-button secondary" disabled><span class="material-symbols-outlined">download</span> Download File</button>
+                <div class="button-row">
+                    <button type="button" id="decodeMediaBtn" class="m3-button primary">Decode &amp; Preview</button>
+                    <button type="button" id="downloadDecodedMediaBtn" class="m3-button secondary" disabled>
+                        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span>Download File</span>
+                    </button>
                 </div>
-                <div id="decodedPreviewArea" class="preview-area" style="display: none;"></div>
+                <div id="decodedPreviewArea" class="preview-area" style="display:none"></div>
             </div>
         </div>
-    </div>
-    
-    <div class="footer-info">
-        <span><span class="material-symbols-outlined" style="font-size: 16px;">security</span> 100% Local - Zero Data Transfer</span>
-        <span><span class="material-symbols-outlined" style="font-size: 16px;">download_for_offline</span> PWA ready / Offline capable</span>
-        <span><span class="material-symbols-outlined" style="font-size: 16px;">palette</span> Material You 3</span>
-    </div>
+    </section>
+
+    <footer class="footer-info">
+        <span>
+            <svg class="lucide lucide-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            100% Local &middot; Zero Data Transfer
+        </span>
+        <span>Offline ready</span>
+    </footer>
 </div>
 
-<!-- Chip notification element -->
-<div id="chipNotification" class="chip-notification">
-    <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
+<div id="chipNotification" class="chip-notification" role="status" aria-live="polite">
     <span id="chipMessage"></span>
 </div>
 
 <script>
-    // ---------- Helper: Chip Notification (short messages) ----------
+(() => {
+    const encoder = new TextEncoder();
+    const decoder = new TextDecoder();
+    let toastTimer = null;
+
     function showMessage(msg, isError = false) {
         const chip = document.getElementById('chipNotification');
-        const msgSpan = document.getElementById('chipMessage');
-        msgSpan.innerText = msg;
+        document.getElementById('chipMessage').textContent = msg;
+        chip.style.background = isError ? 'var(--sys-error)' : 'var(--sys-inverse-surface)';
+        chip.style.color = isError ? 'var(--sys-on-error)' : 'var(--sys-inverse-on-surface)';
         chip.classList.add('show');
-        // change background for errors
-        chip.style.background = isError ? "var(--sys-error)" : "var(--sys-inverse-surface)";
-        chip.style.color = isError ? "var(--sys-on-error)" : "var(--sys-inverse-on-surface)";
-        setTimeout(() => chip.classList.remove('show'), 1800);
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => chip.classList.remove('show'), 1800);
     }
-    
-    // Reliable copy function
-    async function copyToClipboard(text, successMsg = "Copied") {
-        if (!text) { showMessage("Empty", true); return false; }
+
+    async function copyToClipboard(text) {
+        if (!text) return showMessage('Empty', true);
         try {
             await navigator.clipboard.writeText(text);
-            showMessage(successMsg);
-            return true;
-        } catch (err) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            document.body.appendChild(textarea);
-            textarea.select();
-            const success = document.execCommand('copy');
-            document.body.removeChild(textarea);
-            if (success) showMessage(successMsg);
-            else showMessage("Failed", true);
-            return success;
+            showMessage('Copied');
+        } catch {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            showMessage(ok ? 'Copied' : 'Failed', !ok);
         }
     }
-    
-    // Download Base64 string as .txt file
-    function downloadAsTxt(content, filename = "base64.txt") {
-        if (!content) { showMessage("Empty", true); return; }
-        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-        const link = document.createElement('a');
+
+    function downloadBlob(blob, filename) {
         const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
         link.href = url;
         link.download = filename;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-        showMessage("Saved");
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showMessage('Saved');
     }
-    
+
+    function downloadAsTxt(content, filename) {
+        if (!content) return showMessage('Empty', true);
+        downloadBlob(new Blob([content], { type: 'text/plain;charset=utf-8' }), filename);
+    }
+
+    // Modern UTF-8 safe Base64
+    function utf8ToBase64(str) {
+        const bytes = encoder.encode(str);
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+            binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+        const binary = atob(b64.replace(/\s+/g, ''));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return decoder.decode(bytes);
+    }
+
     // ========== TEXT TAB ==========
     const textInput = document.getElementById('textInput');
     const textOutput = document.getElementById('textOutput');
-    const encodeBtn = document.getElementById('encodeTextBtn');
-    const decodeBtn = document.getElementById('decodeTextBtn');
-    const swapBtn = document.getElementById('swapTextBtn');
-    const copyTextBtn = document.getElementById('copyTextOutputBtn');
-    const downloadTextBtn = document.getElementById('downloadTextOutputBtn');
-    
-    function utf8ToBase64(str) {
-        return btoa(unescape(encodeURIComponent(str)));
-    }
-    function base64ToUtf8(base64) {
-        return decodeURIComponent(escape(atob(base64)));
-    }
-    
-    encodeBtn.onclick = () => {
-        const val = textInput.value;
-        if(!val) { showMessage("Empty", true); return; }
-        try { textOutput.value = utf8ToBase64(val); showMessage("Encoded"); }
-        catch(e) { showMessage("Error", true); }
-    };
-    decodeBtn.onclick = () => {
+
+    document.getElementById('encodeTextBtn').addEventListener('click', () => {
+        if (!textInput.value) return showMessage('Empty', true);
+        try {
+            textOutput.value = utf8ToBase64(textInput.value);
+            showMessage('Encoded');
+        } catch {
+            showMessage('Error', true);
+        }
+    });
+
+    document.getElementById('decodeTextBtn').addEventListener('click', () => {
         const val = textInput.value.trim();
-        if(!val) { showMessage("Empty", true); return; }
-        try { textOutput.value = base64ToUtf8(val); showMessage("Decoded"); }
-        catch(e) { showMessage("Invalid", true); }
-    };
-    swapBtn.onclick = () => {
-        if(textOutput.value) {
-            [textInput.value, textOutput.value] = [textOutput.value, textInput.value];
-            showMessage("Swapped");
-        } else showMessage("Nothing", true);
-    };
-    copyTextBtn.onclick = () => copyToClipboard(textOutput.value, "Copied");
-    downloadTextBtn.onclick = () => downloadAsTxt(textOutput.value, "base64_result.txt");
-    
-    // ========== MEDIA TAB (fixed preview & copy) ==========
+        if (!val) return showMessage('Empty', true);
+        try {
+            textOutput.value = base64ToUtf8(val);
+            showMessage('Decoded');
+        } catch {
+            showMessage('Invalid Base64', true);
+        }
+    });
+
+    document.getElementById('swapTextBtn').addEventListener('click', () => {
+        if (!textOutput.value) return showMessage('Nothing to swap', true);
+        [textInput.value, textOutput.value] = [textOutput.value, textInput.value];
+        showMessage('Swapped');
+    });
+
+    document.getElementById('copyTextOutputBtn').addEventListener('click', () => copyToClipboard(textOutput.value));
+    document.getElementById('downloadTextOutputBtn').addEventListener('click', () => downloadAsTxt(textOutput.value, 'base64_result.txt'));
+
+    // ========== MEDIA TAB ==========
     const dropzone = document.getElementById('dropzone');
     const fileInput = document.getElementById('fileInput');
     const selectFileBtn = document.getElementById('selectFileBtn');
     const mediaBase64Out = document.getElementById('mediaBase64Output');
-    const copyMediaBtn = document.getElementById('copyMediaBase64Btn');
-    const downloadMediaBtn = document.getElementById('downloadMediaBase64Btn');
     const mediaPreviewContainer = document.getElementById('mediaPreviewContainer');
     const dynamicPreview = document.getElementById('dynamicPreview');
     const fileMetaSpan = document.getElementById('fileMeta');
-    
+
     let currentObjectUrl = null;
-    
     function cleanupPreview() {
         if (currentObjectUrl) {
             URL.revokeObjectURL(currentObjectUrl);
             currentObjectUrl = null;
         }
     }
-    
-    function renderMediaPreview(file) {
-        cleanupPreview();
-        const url = URL.createObjectURL(file);
-        currentObjectUrl = url;
-        dynamicPreview.innerHTML = '';
-        fileMetaSpan.innerText = `${file.name} | ${(file.size/1024).toFixed(2)} KB`;
-        
-        if(file.type.startsWith('image/')) {
+
+    function appendMediaElement(container, url, mime, fallbackText) {
+        if (mime.startsWith('image/')) {
             const img = document.createElement('img');
             img.src = url;
             img.className = 'media-preview';
-            img.style.maxHeight = '200px';
-            img.onload = () => URL.revokeObjectURL(url);
-            dynamicPreview.appendChild(img);
-        } else if(file.type.startsWith('video/')) {
+            img.alt = 'Preview';
+            container.appendChild(img);
+        } else if (mime.startsWith('video/')) {
             const video = document.createElement('video');
             video.src = url;
             video.controls = true;
             video.className = 'media-preview';
-            video.style.maxHeight = '200px';
-            video.onloadeddata = () => URL.revokeObjectURL(url);
-            dynamicPreview.appendChild(video);
-        } else if(file.type.startsWith('audio/')) {
+            container.appendChild(video);
+        } else if (mime.startsWith('audio/')) {
             const audio = document.createElement('audio');
             audio.src = url;
             audio.controls = true;
-            audio.onloadeddata = () => URL.revokeObjectURL(url);
-            dynamicPreview.appendChild(audio);
+            container.appendChild(audio);
         } else {
-            dynamicPreview.innerHTML = `<div>File: ${file.name}</div>`;
-            URL.revokeObjectURL(url);
+            const div = document.createElement('div');
+            div.textContent = fallbackText;
+            container.appendChild(div);
         }
+    }
+
+    function renderMediaPreview(file) {
+        cleanupPreview();
+        const url = URL.createObjectURL(file);
+        currentObjectUrl = url;
+        dynamicPreview.textContent = '';
+        fileMetaSpan.textContent = `${file.name} · ${(file.size / 1024).toFixed(1)} KB`;
+        appendMediaElement(dynamicPreview, url, file.type || '', `File: ${file.name}`);
         mediaPreviewContainer.style.display = 'block';
     }
-    
+
     function fileToBase64(file) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -631,116 +622,99 @@
             reader.readAsDataURL(file);
         });
     }
-    
+
     async function handleFile(file) {
-        if(!file) return;
-        if(file.size > 20 * 1024 * 1024) { showMessage("Too large", true); return; }
+        if (!file) return;
+        if (file.size > 20 * 1024 * 1024) return showMessage('Too large (max 20 MB)', true);
         renderMediaPreview(file);
         try {
-            const b64 = await fileToBase64(file);
-            mediaBase64Out.value = b64;
-            showMessage("Encoded");
-        } catch(e) { showMessage("Failed", true); }
+            mediaBase64Out.value = await fileToBase64(file);
+            showMessage('Encoded');
+        } catch {
+            showMessage('Failed', true);
+        }
     }
-    
-    dropzone.onclick = () => fileInput.click();
-    selectFileBtn.onclick = () => fileInput.click();
-    fileInput.onchange = (e) => { if(e.target.files.length) handleFile(e.target.files[0]); };
-    
-    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); };
-    dropzone.ondragleave = () => dropzone.classList.remove('drag-over');
-    dropzone.ondrop = async (e) => {
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    selectFileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) handleFile(e.target.files[0]);
+    });
+    dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('drag-over');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+    dropzone.addEventListener('drop', (e) => {
         e.preventDefault();
         dropzone.classList.remove('drag-over');
         const file = e.dataTransfer.files[0];
-        if(file && (file.type.startsWith('image/') || file.type.startsWith('video/') || file.type.startsWith('audio/'))) {
-            await handleFile(file);
-        } else showMessage("Unsupported", true);
-    };
-    
-    copyMediaBtn.onclick = () => copyToClipboard(mediaBase64Out.value, "Copied");
-    downloadMediaBtn.onclick = () => downloadAsTxt(mediaBase64Out.value, "media_base64.txt");
-    
-    // Decode Base64 to media
+        if (file && (file.type.startsWith('image/') || file.type.startsWith('video/') || file.type.startsWith('audio/'))) {
+            handleFile(file);
+        } else {
+            showMessage('Unsupported file', true);
+        }
+    });
+
+    document.getElementById('copyMediaBase64Btn').addEventListener('click', () => copyToClipboard(mediaBase64Out.value));
+    document.getElementById('downloadMediaBase64Btn').addEventListener('click', () => downloadAsTxt(mediaBase64Out.value, 'media_base64.txt'));
+
+    // Decode Base64 -> Media
     const decodeMediaInput = document.getElementById('decodeMediaBase64Input');
-    const decodeMediaBtn = document.getElementById('decodeMediaBtn');
     const downloadDecodedBtn = document.getElementById('downloadDecodedMediaBtn');
     const decodedPreviewArea = document.getElementById('decodedPreviewArea');
     let currentDecodedBlob = null;
     let currentDecodedUrl = null;
-    
+
     function base64ToBlob(base64String, fallbackMime = 'application/octet-stream') {
         let raw = base64String;
         let mime = fallbackMime;
-        if(base64String.includes(',')) {
-            const parts = base64String.split(',');
-            raw = parts[1];
-            const mimeMatch = parts[0].match(/data:(.*?);base64/);
-            if(mimeMatch) mime = mimeMatch[1];
+        const comma = base64String.indexOf(',');
+        if (comma !== -1 && base64String.startsWith('data:')) {
+            const header = base64String.slice(0, comma);
+            raw = base64String.slice(comma + 1);
+            const match = header.match(/data:([^;]+);base64/i);
+            if (match) mime = match[1];
         }
-        const binary = atob(raw);
-        const array = new Uint8Array(binary.length);
-        for(let i = 0; i < binary.length; i++) array[i] = binary.charCodeAt(i);
-        return new Blob([array], { type: mime });
+        const binary = atob(raw.replace(/\s+/g, ''));
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new Blob([bytes], { type: mime });
     }
-    
-    function showDecodedMedia(blob, mime) {
-        if (currentDecodedUrl) URL.revokeObjectURL(currentDecodedUrl);
-        currentDecodedBlob = blob;
-        const url = URL.createObjectURL(blob);
-        currentDecodedUrl = url;
-        decodedPreviewArea.style.display = 'block';
-        decodedPreviewArea.innerHTML = `<div class="input-label">Decoded Preview</div>`;
-        
-        if(mime.startsWith('image/')) {
-            const img = document.createElement('img');
-            img.src = url;
-            img.className = 'media-preview';
-            img.onload = () => URL.revokeObjectURL(url);
-            decodedPreviewArea.appendChild(img);
-        } else if(mime.startsWith('video/')) {
-            const video = document.createElement('video');
-            video.src = url;
-            video.controls = true;
-            video.className = 'media-preview';
-            video.onloadeddata = () => URL.revokeObjectURL(url);
-            decodedPreviewArea.appendChild(video);
-        } else if(mime.startsWith('audio/')) {
-            const audio = document.createElement('audio');
-            audio.src = url;
-            audio.controls = true;
-            audio.onloadeddata = () => URL.revokeObjectURL(url);
-            decodedPreviewArea.appendChild(audio);
-        } else {
-            decodedPreviewArea.innerHTML += `<div>Binary file (${blob.size} bytes)</div>`;
-            URL.revokeObjectURL(url);
-        }
-        downloadDecodedBtn.disabled = false;
-    }
-    
-    decodeMediaBtn.onclick = () => {
+
+    document.getElementById('decodeMediaBtn').addEventListener('click', () => {
         const rawB64 = decodeMediaInput.value.trim();
-        if(!rawB64) { showMessage("Empty", true); return; }
+        if (!rawB64) return showMessage('Empty', true);
         try {
             const blob = base64ToBlob(rawB64);
-            if(blob.size === 0) throw new Error();
-            showDecodedMedia(blob, blob.type);
-            showMessage("Decoded");
-        } catch(e) { showMessage("Invalid", true); }
-    };
-    
-    downloadDecodedBtn.onclick = () => {
-        if(!currentDecodedBlob) return;
-        const link = document.createElement('a');
-        const ext = currentDecodedBlob.type.split('/')[1] || 'bin';
-        link.href = URL.createObjectURL(currentDecodedBlob);
-        link.download = `decoded.${ext}`;
-        link.click();
-        URL.revokeObjectURL(link.href);
-        showMessage("Saved");
-    };
-    
-    // ========== TAB SWITCHING ==========
+            if (blob.size === 0) throw new Error();
+            if (currentDecodedUrl) URL.revokeObjectURL(currentDecodedUrl);
+            currentDecodedBlob = blob;
+            currentDecodedUrl = URL.createObjectURL(blob);
+            decodedPreviewArea.textContent = '';
+            const label = document.createElement('div');
+            label.className = 'input-label';
+            label.textContent = 'Decoded Preview';
+            decodedPreviewArea.appendChild(label);
+            appendMediaElement(decodedPreviewArea, currentDecodedUrl, blob.type, `Binary file (${blob.size} bytes)`);
+            decodedPreviewArea.style.display = 'block';
+            downloadDecodedBtn.disabled = false;
+            showMessage('Decoded');
+        } catch {
+            showMessage('Invalid Base64', true);
+        }
+    });
+
+    downloadDecodedBtn.addEventListener('click', () => {
+        if (!currentDecodedBlob) return;
+        const ext = (currentDecodedBlob.type.split('/')[1] || 'bin').split('+')[0];
+        downloadBlob(currentDecodedBlob, `decoded.${ext}`);
+    });
+
+    // ========== TABS ==========
     const tabs = document.querySelectorAll('.m3-tab');
     const panes = {
         'text-tab': document.getElementById('text-tab'),
@@ -748,59 +722,22 @@
     };
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
-            const targetId = tab.getAttribute('data-tab');
-            if(!targetId) return;
-            tabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            Object.values(panes).forEach(pane => pane.classList.remove('active-pane'));
-            panes[targetId].classList.add('active-pane');
+            const id = tab.dataset.tab;
+            if (!id || !panes[id]) return;
+            tabs.forEach(t => t.classList.toggle('active', t === tab));
+            Object.entries(panes).forEach(([k, p]) => p.classList.toggle('active-pane', k === id));
         });
     });
-    
-    // ========== ORIGINAL SERVICE WORKER & INSTALL PROMPT (unchanged) ==========
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('https://endroid.pages.dev/Base64/service-worker.js')
-                .then(reg => console.log('SW registered:', reg.scope))
-                .catch(err => console.log('SW failed:', err));
-        });
-    }
-    
-    let deferredPrompt;
-    const installPromptShown = localStorage.getItem('installPromptShown');
-    window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        if (!installPromptShown) {
-            setTimeout(() => {
-                const promptDiv = document.createElement('div');
-                promptDiv.className = 'chip-notification';
-                promptDiv.style.pointerEvents = 'auto';
-                promptDiv.style.cursor = 'pointer';
-                promptDiv.style.background = 'var(--sys-primary-container)';
-                promptDiv.style.color = 'var(--sys-on-primary-container)';
-                promptDiv.innerHTML = '<span class="material-symbols-outlined" style="font-size: 18px;">install_desktop</span> Install';
-                document.body.appendChild(promptDiv);
-                promptDiv.onclick = async () => {
-                    if(deferredPrompt) {
-                        deferredPrompt.prompt();
-                        const { outcome } = await deferredPrompt.userChoice;
-                        if(outcome === 'accepted') showMessage('Installed');
-                        deferredPrompt = null;
-                    }
-                    promptDiv.remove();
-                };
-                localStorage.setItem('installPromptShown', 'true');
-            }, 3000);
-        }
-    });
-    
+
     window.addEventListener('online', () => showMessage('Online'));
     window.addEventListener('offline', () => showMessage('Offline', true));
-    showMessage('Ready');
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+        });
+    }
+})();
 </script>
-
-<script>document.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
-
 </body>
 </html>
