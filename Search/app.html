@@ -4,20 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Endroid Search</title>
-  <meta name="description" content="Endroid Search — clean Material 3 inspired search shell. Fast Google redirect, light and dark mode." />
-  <meta name="theme-color" content="#fef7ff" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="manifest" href="manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="Endroid Search — fast Material 3 search shell. Instant Google redirect, light and dark mode." />
+  <meta name="theme-color" content="#fef7ff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141218" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./manifest.json" />
   <link href="/shared/endroid.css" rel="stylesheet" />
   <script src="/shared/endroid.js" defer></script>
-  <script src="https://unpkg.com/lucide@0.469.0" defer></script>
   <style>
     .wrap {
       min-height: 100dvh;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 1.5rem max(1rem, env(safe-area-inset-left)) 2rem max(1rem, env(safe-area-inset-right));
       gap: 1.25rem;
+    }
+    .lucide {
+      width: 20px; height: 20px; flex-shrink: 0;
+      stroke: currentColor; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round; fill: none;
     }
     .logo {
       width: 72px; height: 72px; border-radius: 20px;
@@ -26,7 +30,7 @@
       display: grid; place-items: center;
       box-shadow: var(--md-elevation-2);
     }
-    .logo svg { width: 36px; height: 36px; }
+    .logo .lucide { width: 34px; height: 34px; }
     h1 { margin: 0; font-size: 1.5rem; letter-spacing: -.02em; }
     form {
       width: min(560px, 100%);
@@ -51,7 +55,6 @@
       background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary);
       display: grid; place-items: center; cursor: pointer;
     }
-    form button svg { width: 20px; height: 20px; }
     .hints {
       display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
       max-width: 560px;
@@ -60,38 +63,56 @@
       border: 1px solid var(--md-sys-color-outline-variant);
       background: var(--md-sys-color-surface-container);
       color: var(--md-sys-color-on-surface-variant);
-      border-radius: 999px; padding: .45rem .9rem; font-size: .85rem; font-weight: 500;
-      cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+      border-radius: 999px; padding: .45rem .9rem; font: 500 .85rem var(--md-font);
+      cursor: pointer; display: inline-flex; align-items: center; gap: .4rem;
     }
-    .hints button svg { width: 14px; height: 14px; }
+    .hints button .lucide { width: 15px; height: 15px; }
     .note { font-size: .8rem; color: var(--md-sys-color-outline); text-align: center; }
   </style>
 </head>
 <body class="e-shell">
   <div class="wrap">
-    <div class="logo"><i data-lucide="search"></i></div>
+    <div class="logo">
+      <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
     <h1>Search the web</h1>
     <form id="f" action="https://www.google.com/search" method="get" role="search">
       <input id="q" name="q" type="search" placeholder="Type and go" autocomplete="off" autofocus enterkeyhint="search" />
-      <button type="submit" aria-label="Search"><i data-lucide="arrow-right"></i></button>
+      <button type="submit" aria-label="Search">
+        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
     </form>
     <div class="hints">
-      <button type="button" data-q="weather"><i data-lucide="cloud-sun"></i> Weather</button>
-      <button type="button" data-q="maps"><i data-lucide="map-pin"></i> Maps</button>
-      <button type="button" data-q="news"><i data-lucide="newspaper"></i> News</button>
-      <button type="button" data-q="translate"><i data-lucide="languages"></i> Translate</button>
+      <button type="button" data-q="weather">
+        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></svg>
+        Weather
+      </button>
+      <button type="button" data-q="maps">
+        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Maps
+      </button>
+      <button type="button" data-q="news">
+        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        News
+      </button>
+      <button type="button" data-q="translate">
+        <svg class="lucide" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        Translate
+      </button>
     </div>
-    <p class="note">Opens Google results in a new navigation. No tracking by Endroid.</p>
+    <p class="note">Opens Google results. No tracking by Endroid.</p>
   </div>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (window.lucide) lucide.createIcons();
-      document.querySelectorAll('.hints button').forEach(b => {
-        b.addEventListener('click', () => {
-          document.getElementById('q').value = b.getAttribute('data-q');
-          document.getElementById('f').submit();
-        });
-      });
+    const f = document.getElementById('f');
+    const q = document.getElementById('q');
+    f.addEventListener('submit', (e) => {
+      if (!q.value.trim()) { e.preventDefault(); q.focus(); }
+    });
+    document.querySelector('.hints').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-q]');
+      if (!b) return;
+      q.value = b.dataset.q;
+      f.submit();
     });
   </script>
 </body>
