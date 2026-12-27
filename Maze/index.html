@@ -808,8 +808,8 @@
         // ---- Joystick pointer events ----
         function getPointerPos(e) {
             const rect = wrap.getBoundingClientRect();
-            const clientX = e.clientX ?? e.pageX;
-            const clientY = e.clientY ?? e.pageY;
+            const clientX = typeof e.clientX === 'number' ? e.clientX : e.pageX;
+            const clientY = typeof e.clientY === 'number' ? e.clientY : e.pageY;
             return {
                 x: clientX - rect.left,
                 y: clientY - rect.top
