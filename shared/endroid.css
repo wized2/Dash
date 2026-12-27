@@ -89,6 +89,7 @@ a { color: var(--md-sys-color-primary); }
   color: var(--md-sys-color-on-surface); text-decoration: none;
 }
 .e-brand svg, .e-brand i { width: 20px; height: 20px; color: var(--md-sys-color-primary); }
+.e-brand img { width: 22px; height: 22px; border-radius: 50%; display: block; flex-shrink: 0; }
 .e-brand span { color: var(--md-sys-color-primary); font-weight: 600; }
 .e-nav { display: flex; gap: 1.15rem; }
 .e-nav a {
