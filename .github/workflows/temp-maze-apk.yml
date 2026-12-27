@@ -1,0 +1,205 @@
+name: Temp Build Maze APK
+
+on:
+  push:
+    paths:
+      - ".github/workflows/temp-maze-apk.yml"
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Build minimal offline WebView APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          BT=$(ls -d "$SDK/build-tools/"* | sort -V | tail -n 1)
+          PL=$(ls -d "$SDK/platforms/"android-* | sort -V | tail -n 1)
+          echo "Using build-tools: $BT"
+          echo "Using platform: $PL"
+          AJ="$PL/android.jar"
+
+          W="$RUNNER_TEMP/mazeapk"
+          mkdir -p "$W/src/id/zone/endroid/maze" "$W/res/drawable" "$W/res/values" "$W/assets" "$W/out/classes" "$W/out/dex" "$W/gen"
+
+          # Icon & minified offline HTML
+          cp Maze/icons/icon-192x192.png "$W/res/drawable/ic_launcher.png"
+          cp Maze/index.html "$W/assets/index.html"
+          sed -i "s|navigator.serviceWorker.register('./service-worker.js')|Promise.resolve()|g" "$W/assets/index.html"
+          python3 -c '
+          import re, pathlib
+          p = pathlib.Path("'"$W"'/assets/index.html")
+          s = p.read_text(encoding="utf-8")
+          s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+          s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
+          s = "\n".join(line.strip() for line in s.splitlines() if line.strip() and not line.strip().startswith("//"))
+          p.write_text(s, encoding="utf-8")
+          ' || true
+
+          cat > "$W/res/values/strings.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <string name="app_name">Endroid Maze</string>
+          </resources>
+          EOF
+
+          cat > "$W/AndroidManifest.xml" <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+              package="id.zone.endroid.maze"
+              android:versionCode="1"
+              android:versionName="1.0">
+            <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="34" />
+            <application
+                android:label="@string/app_name"
+                android:icon="@drawable/ic_launcher"
+                android:allowBackup="false"
+                android:hardwareAccelerated="true"
+                android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+              <activity
+                  android:name=".MainActivity"
+                  android:exported="true"
+                  android:screenOrientation="portrait"
+                  android:configChanges="orientation|screenSize|keyboardHidden">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+
+          cat > "$W/src/id/zone/endroid/maze/MainActivity.java" <<'EOF'
+          package id.zone.endroid.maze;
+
+          import android.app.Activity;
+          import android.graphics.Color;
+          import android.os.Bundle;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+            private WebView web;
+
+            @Override
+            protected void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+              hideSystemUI();
+
+              web = new WebView(this);
+              web.setBackgroundColor(Color.parseColor("#000022"));
+              WebSettings s = web.getSettings();
+              s.setJavaScriptEnabled(true);
+              s.setDomStorageEnabled(true);
+              s.setDatabaseEnabled(true);
+              s.setAllowFileAccess(true);
+              s.setMediaPlaybackRequiresUserGesture(false);
+              web.setWebViewClient(new WebViewClient());
+              web.loadUrl("file:///android_asset/index.html");
+              setContentView(web);
+            }
+
+            private void hideSystemUI() {
+              getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                | View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+              );
+            }
+
+            @Override
+            public void onWindowFocusChanged(boolean hasFocus) {
+              super.onWindowFocusChanged(hasFocus);
+              if (hasFocus) hideSystemUI();
+            }
+
+            @Override
+            public void onBackPressed() {
+              if (web != null && web.canGoBack()) web.goBack();
+              else super.onBackPressed();
+            }
+          }
+          EOF
+
+          # 1. Compile & link resources with aapt2
+          "$BT/aapt2" compile --dir "$W/res" -o "$W/out/res.zip"
+          "$BT/aapt2" link -I "$AJ" \
+            --manifest "$W/AndroidManifest.xml" \
+            -A "$W/assets" \
+            --java "$W/gen" \
+            -o "$W/out/unsigned.apk" \
+            "$W/out/res.zip"
+
+          # 2. Compile Java -> class -> minified dex (R8 with shrink if available, else d8)
+          javac --release 8 -cp "$AJ" -d "$W/out/classes" \
+            "$W/gen/id/zone/endroid/maze/R.java" \
+            "$W/src/id/zone/endroid/maze/MainActivity.java"
+          cat > "$W/proguard-rules.pro" <<'EOF'
+          -keep class id.zone.endroid.maze.MainActivity { public <init>(); }
+          -keepclassmembers class id.zone.endroid.maze.MainActivity { *; }
+          -dontwarn **
+          EOF
+          jar cf "$W/out/app.jar" -C "$W/out/classes" .
+          R8_JAR=$(find "$SDK" -name "r8.jar" 2>/dev/null | head -n 1 || true)
+          if [ -n "$R8_JAR" ]; then
+            echo "Minifying with R8: $R8_JAR"
+            java -cp "$R8_JAR" com.android.tools.r8.R8 --release --min-api 21 \
+              --lib "$AJ" --pg-conf "$W/proguard-rules.pro" \
+              --output "$W/out/dex" "$W/out/app.jar"
+          else
+            echo "Fallback to d8 (release mode)"
+            "$BT/d8" --release --lib "$AJ" --min-api 21 --output "$W/out/dex" \
+              $(find "$W/out/classes" -name '*.class')
+          fi
+
+          # 3. Package classes.dex into APK & optimize/shrink resources
+          (cd "$W/out/dex" && zip -9 -u "$W/out/unsigned.apk" classes.dex)
+          if "$BT/aapt2" optimize --help >/dev/null 2>&1; then
+            "$BT/aapt2" optimize --shorten-resource-paths --collapse-resource-names \
+              -o "$W/out/opt.apk" "$W/out/unsigned.apk" && mv "$W/out/opt.apk" "$W/out/unsigned.apk"
+          fi
+
+          # 4. Zipalign
+          "$BT/zipalign" -f -p 4 "$W/out/unsigned.apk" "$W/out/aligned.apk"
+
+          # 5. Generate ephemeral signing keystore & sign (v1 + v2 + v3)
+          keytool -genkeypair -v -keystore "$W/debug.keystore" \
+            -storepass android -alias endroid -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Endroid, O=Project Endroid, C=PK"
+
+          "$BT/apksigner" sign \
+            --ks "$W/debug.keystore" \
+            --ks-pass pass:android \
+            --key-pass pass:android \
+            --ks-key-alias endroid \
+            --out "$GITHUB_WORKSPACE/Endroid-Maze.apk" \
+            "$W/out/aligned.apk"
+
+          "$BT/apksigner" verify --print-certs "$GITHUB_WORKSPACE/Endroid-Maze.apk"
+          ls -lh "$GITHUB_WORKSPACE/Endroid-Maze.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Endroid-Maze-apk
+          path: Endroid-Maze.apk
+          retention-days: 3
