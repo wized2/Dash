@@ -64,8 +64,8 @@
             background: var(--bg-primary);
             color: var(--text-primary);
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
-            transition: background var(--transition), color var(--transition);
             display: flex;
             flex-direction: column;
         }
@@ -75,13 +75,11 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 20px;
+            padding: 8px 16px;
             background: var(--bg-secondary);
             border-bottom: 1px solid var(--border-color);
             flex-shrink: 0;
-            transition: background var(--transition), border-color var(--transition);
-            gap: 12px;
-            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .toolbar-left {
@@ -222,7 +220,11 @@
             gap: 0;
             padding: 12px;
             background: var(--bg-primary);
-            transition: background var(--transition);
+            min-height: 0;
+        }
+
+        .main.resizing iframe {
+            pointer-events: none;
         }
 
         .panel {
@@ -233,7 +235,6 @@
             border-radius: var(--radius);
             overflow: hidden;
             box-shadow: var(--shadow);
-            transition: background var(--transition), box-shadow var(--transition);
             min-width: 0;
             min-height: 0;
         }
@@ -251,7 +252,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background var(--transition), border-color var(--transition);
         }
         .panel-header .left {
             display: flex;
@@ -284,10 +284,9 @@
             height: 100% !important;
             font-family: var(--font-mono) !important;
             font-size: 14px !important;
-            line-height: 1.7 !important;
+            line-height: 1.65 !important;
             background: var(--bg-editor) !important;
             color: var(--text-primary) !important;
-            transition: background 0.3s, color 0.3s;
         }
         .CodeMirror-gutters {
             background: var(--bg-editor) !important;
@@ -300,12 +299,31 @@
             border-color: var(--text-primary) !important;
         }
         .CodeMirror-selected {
-            background: var(--accent) !important;
-            opacity: 0.3;
+            background: rgba(10, 132, 255, 0.25) !important;
+        }
+        .CodeMirror-focused .CodeMirror-selected {
+            background: rgba(10, 132, 255, 0.32) !important;
         }
         .CodeMirror-scroll {
             padding: 8px 0;
         }
+        /* Readable Dark Mode syntax tokens */
+        [data-theme="dark"] .cm-s-default .cm-tag { color: #ff7b72; }
+        [data-theme="dark"] .cm-s-default .cm-bracket { color: #8b949e; }
+        [data-theme="dark"] .cm-s-default .cm-attribute { color: #79c0ff; }
+        [data-theme="dark"] .cm-s-default .cm-string { color: #a5d6ff; }
+        [data-theme="dark"] .cm-s-default .cm-comment { color: #8b949e; font-style: italic; }
+        [data-theme="dark"] .cm-s-default .cm-keyword { color: #ff7b72; }
+        [data-theme="dark"] .cm-s-default .cm-def { color: #d2a8ff; }
+        [data-theme="dark"] .cm-s-default .cm-variable { color: #f5f5f7; }
+        [data-theme="dark"] .cm-s-default .cm-variable-2 { color: #79c0ff; }
+        [data-theme="dark"] .cm-s-default .cm-property { color: #79c0ff; }
+        [data-theme="dark"] .cm-s-default .cm-number { color: #79c0ff; }
+        [data-theme="dark"] .cm-s-default .cm-atom { color: #a5d6ff; }
+        [data-theme="dark"] .cm-s-default .cm-meta { color: #8b949e; }
+        [data-theme="dark"] .cm-s-default .cm-qualifier { color: #d2a8ff; }
+        [data-theme="dark"] .cm-s-default .cm-builtin { color: #ffa657; }
+        [data-theme="dark"] .cm-s-default .cm-operator { color: #ff7b72; }
 
         /* ----- PREVIEW AREA (iframe) ----- */
         #preview {
@@ -313,7 +331,6 @@
             width: 100%;
             border: none;
             background: var(--bg-preview);
-            transition: background var(--transition);
         }
 
         /* ----- DIVIDER (resize handle) ----- */
@@ -341,6 +358,23 @@
 
         /* ----- Mobile: stack vertically ----- */
         @media (max-width: 768px) {
+            .toolbar {
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            .badge {
+                display: none;
+            }
+            .toolbar-right {
+                gap: 8px;
+            }
+            .icon-btn {
+                padding: 6px 8px;
+                font-size: 12px;
+            }
+            .icon-btn .btn-label {
+                display: none;
+            }
             .main {
                 flex-direction: column;
                 padding: 8px;
@@ -412,22 +446,8 @@
 
 <meta name="author" content="Mudasir Wazir" />
   <meta name="creator" content="Project Endroid" />
-
-<link rel="stylesheet" href="/shared/endroid.css" />
-<script src="/shared/endroid.js" defer></script>
-<script src="https://unpkg.com/lucide@0.469.0" defer></script>
-
 </head>
 <body>
-
-<header class="e-topbar" role="navigation" aria-label="Endroid">
-  <a class="e-brand" href="/"><i data-lucide="hexagon"></i> Endroid <span>Dash</span></a>
-  <div class="e-actions">
-    <button type="button" class="e-icon-btn" aria-label="Toggle theme" onclick="endroidToggleTheme()"><i data-lucide="moon" data-theme-icon></i></button>
-    <a class="e-icon-btn" href="/" aria-label="Home"><i data-lucide="home"></i></a>
-  </div>
-</header>
-
 
     <!-- ===== TOOLBAR ===== -->
     <header class="toolbar">
@@ -443,6 +463,15 @@
             <span class="badge">HTML Editor</span>
         </div>
         <div class="toolbar-right">
+            <!-- Copy Button -->
+            <button class="icon-btn" id="copyBtn" title="Copy HTML">
+                <svg viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span class="btn-label" id="copyLabel">Copy</span>
+            </button>
+
             <!-- Download Button -->
             <button class="icon-btn" id="downloadBtn" title="Download as index.html">
                 <svg viewBox="0 0 24 24">
@@ -450,7 +479,7 @@
                     <polyline points="7 10 12 15 17 10" />
                     <line x1="12" y1="15" x2="12" y2="3" />
                 </svg>
-                Download
+                <span class="btn-label">Download</span>
             </button>
 
             <!-- Theme Toggle -->
@@ -496,7 +525,7 @@
                 </span>
                 <span class="count">auto-refresh</span>
             </div>
-            <iframe id="preview" sandbox="allow-scripts allow-modals allow-same-origin"></iframe>
+            <iframe id="preview" sandbox="allow-scripts allow-modals allow-forms"></iframe>
         </div>
     </div>
 
@@ -516,86 +545,87 @@
             const errorToast = document.getElementById('errorToast');
             const themeToggleWrap = document.getElementById('themeToggleWrap');
             const themeCheckbox = document.getElementById('themeCheckbox');
+            const copyBtn = document.getElementById('copyBtn');
+            const copyLabel = document.getElementById('copyLabel');
             const downloadBtn = document.getElementById('downloadBtn');
             const divider = document.getElementById('divider');
             const mainContainer = document.getElementById('mainContainer');
             const editorPanel = document.getElementById('editorPanel');
             const previewPanel = document.getElementById('previewPanel');
 
+            const STORAGE_KEY = 'endroid-html-code';
+
             // --- Default HTML template ---
             const DEFAULT_HTML = `<!DOCTYPE html>
-        <html lang="en">
-        <head>
-          <meta charset="UTF-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          <title>Endroid Demo</title>
-          <style>
-            * { margin: 0; padding: 0; box-sizing: border-box; }
-            body {
-              font-family: system-ui, -apple-system, sans-serif;
-              background: #f5f5f7;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              min-height: 100vh;
-              padding: 20px;
-            }
-            .card {
-              background: white;
-              border-radius: 24px;
-              padding: 48px 40px;
-              max-width: 480px;
-              width: 100%;
-              box-shadow: 0 20px 60px rgba(0,0,0,0.08);
-              text-align: center;
-              transition: 0.3s;
-            }
-            .card:hover {
-              transform: translateY(-4px);
-              box-shadow: 0 28px 80px rgba(0,0,0,0.12);
-            }
-            h1 {
-              font-size: 28px;
-              font-weight: 700;
-              letter-spacing: -0.5px;
-              background: linear-gradient(135deg, #0a84ff, #7c3aed);
-              -webkit-background-clip: text;
-              -webkit-text-fill-color: transparent;
-            }
-            p {
-              color: #6c6c70;
-              margin: 16px 0 24px;
-              line-height: 1.6;
-            }
-            .btn {
-              display: inline-block;
-              background: #0a84ff;
-              color: white;
-              font-weight: 600;
-              padding: 12px 32px;
-              border-radius: 100px;
-              text-decoration: none;
-              transition: 0.2s;
-              border: none;
-              cursor: pointer;
-            }
-            .btn:hover {
-              background: #0066d9;
-              transform: scale(1.02);
-            }
-          </style>
-        </head>
-        <body>
-          <div class="card">
-            <h1>◈ Endroid</h1>
-            <p>Live HTML editor with Material You 3 design.<br />Get start by writing the code.</p>
-            <button class="btn" onclick="alert('Hello from Endroid! ✨')">Click me</button>
-          </div>
-        
-<script>document.addEventListener('DOMContentLoaded',function(){if(window.lucide)lucide.createIcons();});</script>
-
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endroid Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.12);
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #0a84ff, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      color: #6c6c70;
+      margin: 16px 0 24px;
+      line-height: 1.6;
+    }
+    .btn {
+      display: inline-block;
+      background: #0a84ff;
+      color: white;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #0066d9;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>◈ Endroid</h1>
+    <p>Live HTML editor with Material You 3 design.<br />Get started by writing your code.</p>
+    <button class="btn" onclick="alert('Hello from Endroid! ✨')">Click me</button>
+  </div>
 </body>
-        </html>`;
+</html>`;
 
             // --- Init CodeMirror (syntax-highlighted input) ---
             const editor = CodeMirror.fromTextArea(editorTextarea, {
@@ -605,6 +635,7 @@
                 tabSize: 2,
                 indentUnit: 2,
                 lineWrapping: false,
+                viewportMargin: 20,
                 extraKeys: {
                     "Tab": function(cm) {
                         cm.replaceSelection("  ", "end");
@@ -612,8 +643,13 @@
                 }
             });
 
-            editor.setValue(DEFAULT_HTML);
-            updateCharCount();
+            let initialCode = DEFAULT_HTML;
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved !== null && saved.trim() !== '') initialCode = saved;
+            } catch (_) {}
+            editor.setValue(initialCode);
+            updateCharCount(initialCode.length);
 
             // --- State ---
             let updateTimeout = null;
@@ -673,20 +709,21 @@
                         `<html><body style="font-family:system-ui;padding:40px;color:red;">⚠️ Invalid HTML</body></html>`;
                     showError();
                 }
-                updateCharCount();
+                updateCharCount(html.length);
+                try { localStorage.setItem(STORAGE_KEY, html); } catch (_) {}
             }
 
             function scheduleUpdate() {
                 clearTimeout(updateTimeout);
-                updateTimeout = setTimeout(updatePreview, 300);
+                updateTimeout = setTimeout(updatePreview, 250);
             }
 
             editor.on('change', scheduleUpdate);
 
             // --- Character counter ---
-            function updateCharCount() {
-                const len = editor.getValue().length;
-                charCount.textContent = len + ' chars';
+            function updateCharCount(len) {
+                const count = typeof len === 'number' ? len : editor.getValue().length;
+                charCount.textContent = count.toLocaleString() + ' chars';
             }
 
             // --- Error toast ---
@@ -705,6 +742,28 @@
                 }
             }
 
+            // --- Copy ---
+            let copyTimer = null;
+            copyBtn.addEventListener('click', async function() {
+                const content = editor.getValue();
+                try {
+                    await navigator.clipboard.writeText(content);
+                    copyLabel.textContent = 'Copied';
+                    clearTimeout(copyTimer);
+                    copyTimer = setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1500);
+                } catch (_) {
+                    const ta = document.createElement('textarea');
+                    ta.value = content;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (_) {}
+                    document.body.removeChild(ta);
+                    copyLabel.textContent = 'Copied';
+                    clearTimeout(copyTimer);
+                    copyTimer = setTimeout(() => { copyLabel.textContent = 'Copy'; }, 1500);
+                }
+            });
+
             // --- Download ---
             downloadBtn.addEventListener('click', function() {
                 const content = editor.getValue();
@@ -719,80 +778,97 @@
                 URL.revokeObjectURL(url);
             });
 
-            // --- Resize divider ---
+            // --- Smooth rAF-throttled resize divider ---
+            let containerSize = 0;
+            let pendingPos = null;
+            let resizeRaf = 0;
+
+            function getCoord(e, isMobile) {
+                const point = e.touches ? e.touches[0] : e;
+                return isMobile ? point.clientY : point.clientX;
+            }
+
+            function applyResize() {
+                resizeRaf = 0;
+                if (!isResizing || pendingPos === null) return;
+                const isMobile = window.innerWidth <= 768;
+                const delta = pendingPos - (isMobile ? startY : startX);
+                const startSize = isMobile ? startHeight : startWidth;
+                const minSize = isMobile ? 80 : 180;
+                const clamped = Math.max(minSize, Math.min(containerSize - minSize, startSize + delta));
+                const pct = (clamped / containerSize) * 100;
+                editorPanel.style.flex = `0 0 ${pct}%`;
+                previewPanel.style.flex = `1 1 ${100 - pct}%`;
+            }
+
             function initResize(e) {
                 isResizing = true;
                 const isMobile = window.innerWidth <= 768;
+                const rect = mainContainer.getBoundingClientRect();
+                containerSize = isMobile ? rect.height : rect.width;
 
                 if (isMobile) {
-                    startY = e.clientY || e.touches?.[0]?.clientY || 0;
+                    startY = getCoord(e, true);
                     startHeight = editorPanel.offsetHeight;
                 } else {
-                    startX = e.clientX || e.touches?.[0]?.clientX || 0;
+                    startX = getCoord(e, false);
                     startWidth = editorPanel.offsetWidth;
                 }
 
                 divider.classList.add('active');
+                mainContainer.classList.add('resizing');
                 document.addEventListener('mousemove', onResize);
                 document.addEventListener('touchmove', onResize, { passive: false });
                 document.addEventListener('mouseup', stopResize);
                 document.addEventListener('touchend', stopResize);
-                e.preventDefault?.();
+                document.addEventListener('touchcancel', stopResize);
+                if (e.cancelable) e.preventDefault();
             }
 
             function onResize(e) {
                 if (!isResizing) return;
                 const isMobile = window.innerWidth <= 768;
-                const containerRect = mainContainer.getBoundingClientRect();
-
-                if (isMobile) {
-                    const currentY = e.clientY || e.touches?.[0]?.clientY || 0;
-                    const deltaY = currentY - startY;
-                    const newHeight = startHeight + deltaY;
-                    const totalHeight = containerRect.height;
-                    const minHeight = 80;
-                    const clamped = Math.max(minHeight, Math.min(totalHeight - minHeight, newHeight));
-                    const percentage = (clamped / totalHeight) * 100;
-                    editorPanel.style.flex = `0 0 ${percentage}%`;
-                    previewPanel.style.flex = `1 1 ${100 - percentage}%`;
-                } else {
-                    const currentX = e.clientX || e.touches?.[0]?.clientX || 0;
-                    const deltaX = currentX - startX;
-                    const newWidth = startWidth + deltaX;
-                    const totalWidth = containerRect.width;
-                    const minWidth = 180;
-                    const clamped = Math.max(minWidth, Math.min(totalWidth - minWidth, newWidth));
-                    const percentage = (clamped / totalWidth) * 100;
-                    editorPanel.style.flex = `0 0 ${percentage}%`;
-                    previewPanel.style.flex = `1 1 ${100 - percentage}%`;
-                }
-                e.preventDefault?.();
-                editor.refresh();
+                pendingPos = getCoord(e, isMobile);
+                if (!resizeRaf) resizeRaf = requestAnimationFrame(applyResize);
+                if (e.cancelable) e.preventDefault();
             }
 
             function stopResize() {
+                if (!isResizing) return;
                 isResizing = false;
+                pendingPos = null;
+                if (resizeRaf) {
+                    cancelAnimationFrame(resizeRaf);
+                    resizeRaf = 0;
+                }
                 divider.classList.remove('active');
+                mainContainer.classList.remove('resizing');
                 document.removeEventListener('mousemove', onResize);
                 document.removeEventListener('touchmove', onResize);
                 document.removeEventListener('mouseup', stopResize);
                 document.removeEventListener('touchend', stopResize);
+                document.removeEventListener('touchcancel', stopResize);
                 editor.refresh();
             }
 
             divider.addEventListener('mousedown', initResize);
             divider.addEventListener('touchstart', initResize, { passive: false });
 
-            // Reset flex when crossing mobile breakpoint
+            // Reset flex when crossing mobile breakpoint (rAF-debounced)
             let lastWidth = window.innerWidth;
+            let winResizeRaf = 0;
             window.addEventListener('resize', () => {
-                const currentWidth = window.innerWidth;
-                if ((lastWidth <= 768 && currentWidth > 768) || (lastWidth > 768 && currentWidth <= 768)) {
-                    editorPanel.style.flex = '';
-                    previewPanel.style.flex = '';
-                }
-                lastWidth = currentWidth;
-                editor.refresh();
+                if (winResizeRaf) return;
+                winResizeRaf = requestAnimationFrame(() => {
+                    winResizeRaf = 0;
+                    const currentWidth = window.innerWidth;
+                    if ((lastWidth <= 768 && currentWidth > 768) || (lastWidth > 768 && currentWidth <= 768)) {
+                        editorPanel.style.flex = '';
+                        previewPanel.style.flex = '';
+                    }
+                    lastWidth = currentWidth;
+                    editor.refresh();
+                });
             });
 
             // --- Initial render ---
