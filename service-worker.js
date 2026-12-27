@@ -1,4 +1,4 @@
-const CACHE_NAME = 'endroid_v2.0.2';
+const CACHE_NAME = 'endroid_v3.0.0';
 const BASE_PATH = '/';
 
 // Files to cache for offline use
@@ -9,7 +9,12 @@ const urlsToCache = [
   BASE_PATH + 'manifest.json',
   BASE_PATH + 'shared/endroid.css',
   BASE_PATH + 'shared/endroid.js',
-  BASE_PATH + 'icons/icon-192x192.png'
+  BASE_PATH + 'icons/icon-192x192.png',
+  BASE_PATH + 'fonts/lora-latin-400-normal.woff2',
+  BASE_PATH + 'fonts/lora-latin-700-normal.woff2',
+  BASE_PATH + 'fonts/poppins-latin-500-normal.woff2',
+  BASE_PATH + 'fonts/poppins-latin-600-normal.woff2',
+  BASE_PATH + 'fonts/martian-mono-latin.woff2'
 ];
 
 // Install event - cache all necessary files
